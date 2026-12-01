@@ -12,10 +12,33 @@ async function cargarTareas(){
 
     for (const tarea of tareas){
         const elemento = document.createElement("li");
-        elemento.textContent = tarea.fecha + " - " + tarea.titulo;
+
+        const casilla = document.createElement("input");
+        casilla.type = "checkbox";
+        casilla.checked = tarea.hecha == 1; 
+
+        casilla.addEventListener("change", function (){
+            actualizarTarea(tarea.id, casilla.checked);
+        });
+
+        const texto = document.createElement("span");
+        texto.textContent = tarea.fecha + " - " + tarea.titulo;
+
+        elemento.appendChild(casilla);
+        elemento.appendChild(texto);
         lista.appendChild(elemento);
 
     }
+}
+
+async function actualizarTarea(id, hecha) {
+    await fetch(API_URL + "/actualizar_tarea.php", {
+        method: "PUT",
+        headers: {"content-type": "application/json" },
+        body: JSON.stringify({id:id, hecha:hecha})
+    });
+
+    mensaje.textContent = hecha ? "Tarea marcada como hecha" : "Tarea pendiente";
 }
 
 formulario.addEventListener("submit", async function (evento) {
