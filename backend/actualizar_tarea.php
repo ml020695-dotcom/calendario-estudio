@@ -3,9 +3,9 @@
 require __DIR__ . '/db.php';
 
 header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methonds: PUT, OPTIONS');
-header('Access-Control-Allow-Headers: Constent Type');
-header('Constent-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Methods: PUT, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+header('Content-Type: application/json; charset=utf-8');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
