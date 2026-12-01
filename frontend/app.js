@@ -24,8 +24,19 @@ async function cargarTareas(){
         const texto = document.createElement("span");
         texto.textContent = tarea.fecha + " - " + tarea.titulo;
 
+        const boton = document.createElement("button");
+        boton.textContent = "Borrar";
+
+        boton.addEventListener("click", function (){
+            if (confirm("¿seguro que quieres borrar esta tarea?")){
+                borrarTarea(tarea.id);
+            }
+        
+        });
+
         elemento.appendChild(casilla);
         elemento.appendChild(texto);
+        elemento.appendChild(boton);
         lista.appendChild(elemento);
 
     }
@@ -39,6 +50,18 @@ async function actualizarTarea(id, hecha) {
     });
 
     mensaje.textContent = hecha ? "Tarea marcada como hecha" : "Tarea pendiente";
+}
+
+async function borrarTarea(id){
+    await fetch(API_URL + "/borrar_tarea.php", {
+        method: "DELETE",
+        headers:{ "Content-Type": "application/json" },
+        body: JSON.stringify({id: id})
+
+        });
+
+        mensaje.textContent = "Tarea borrada";
+        cargarTareas();
 }
 
 formulario.addEventListener("submit", async function (evento) {
