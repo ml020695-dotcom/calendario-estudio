@@ -31,7 +31,7 @@ if ($titulo === '' || $fecha === '') {
 $pdo = conectar();
 
 $consulta = $pdo->prepare(
-    'INSERT INTO tareas (titulo, descripcion,fecha, asignatura_id) VALUES (?, ?, ?, ?)'
+    'INSERT INTO tareas (titulo, descripcion,fecha, asignaturas_id) VALUES (?, ?, ?, ?)'
 );
 
 $consulta->execute([$titulo, $descripcion, $fecha, $asignaturaId]);
