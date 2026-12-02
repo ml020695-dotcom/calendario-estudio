@@ -19,7 +19,7 @@ $descripcion = trim($datos['descripcion'] ?? '');
 
 $asignaturaId = $datos['asignatura_id'] ?? null;
 if ($asignaturaId == '' || $asignaturaId == 0) {
-    $asignaturaId == null;
+    $asignaturaId = null;
 }
 
 if ($titulo === '' || $fecha === '') {
