@@ -3,6 +3,7 @@ const API_URL = "http://192.168.1.145:8000";
 const lista = document.getElementById("lista-tareas");
 const formulario = document.getElementById("form-tarea");
 const mensaje = document.getElementById("mensaje");
+const selectAsignatura = document.getElementById("asignatura");
 
 async function cargarTareas(){
     const respuesta = await fetch(API_URL + "/tareas.php");
@@ -22,7 +23,8 @@ async function cargarTareas(){
         });
 
         const texto = document.createElement("span");
-        texto.textContent = tarea.fecha + " - " + tarea.titulo;
+        const etiqueta = tarea.asignatura ? " [" + tarea.asignatura + "]" : "";
+        texto.textContent = tarea.fecha + " - " + tarea.titulo + etiqueta;
 
         const boton = document.createElement("button");
         boton.textContent = "Borrar";
@@ -41,6 +43,21 @@ async function cargarTareas(){
 
     }
 }
+
+async function cargarAsignaturas() {
+    const respuesta = await fetch(API_URL + "/asignaturas.php");
+    const asignaturas = await respuesta.json();
+
+    for(const asignatura of asignaturas){
+        const opcion = document.createElement("option");
+        opcion.value = asignatura.id;
+        opcion.textContent = asignatura.nombre;
+        selectAsignatura.appendChild(opcion); 
+    }
+    
+}
+
+
 
 async function actualizarTarea(id, hecha) {
     await fetch(API_URL + "/actualizar_tarea.php", {
@@ -70,7 +87,9 @@ formulario.addEventListener("submit", async function (evento) {
     const nuevaTarea = {
         titulo: document.getElementById("titulo").value,
         fecha: document.getElementById("fecha").value,
-        descripcion: document.getElementById("descripcion").value
+        descripcion: document.getElementById("descripcion").value,
+        asignatura_id: selectAsignatura.value
+
     };
 
     const respuesta = await fetch(API_URL + "/crear_tarea.php",{
@@ -90,4 +109,5 @@ formulario.addEventListener("submit", async function (evento) {
     
 });
 
+cargarAsignaturas();
 cargarTareas();
