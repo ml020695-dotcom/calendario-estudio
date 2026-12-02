@@ -17,6 +17,11 @@ $titulo = trim($datos['titulo'] ?? '');
 $fecha = $datos['fecha'] ?? '';
 $descripcion = trim($datos['descripcion'] ?? '');
 
+$asignaturaId = $datos['asignatura_id'] ?? null;
+if ($asignaturaId == '' || $asignaturaId == 0) {
+    $asignaturaId == null;
+}
+
 if ($titulo === '' || $fecha === '') {
     http_response_code(400);
     echo json_encode(['error' => 'El titulo y la fecha son obligatorios']);
@@ -26,9 +31,9 @@ if ($titulo === '' || $fecha === '') {
 $pdo = conectar();
 
 $consulta = $pdo->prepare(
-    'INSERT INTO tareas (titulo, descripcion,fecha) VALUES (?, ?, ?)'
+    'INSERT INTO tareas (titulo, descripcion,fecha, asignatura_id) VALUES (?, ?, ?, ?)'
 );
 
-$consulta->execute([$titulo, $descripcion, $fecha]);
+$consulta->execute([$titulo, $descripcion, $fecha, $asignaturaId]);
 
 echo json_encode(['id' => $pdo->lastInsertId()]);

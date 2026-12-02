@@ -6,7 +6,13 @@ header('content-type: application/json; charset=utf-8');
 
 $pdo = conectar();
 
-$consulta = $pdo->query('SELECT id, titulo, descripcion, fecha, hecha FROM tareas ORDER BY fecha');
+$consulta = $pdo->query(
+    'SELECT tareas.id, tareas.titulo, tareas.descripcion, tareas.fecha, tareas.hecha,
+    tareas.asignaturas_id, asignaturas.nombre AS asignatura, asignaturas.color
+    FROM tareas
+    LEFT JOIN asignaturas  ON tareas.asignaturas_id = asignaturas.id
+    ORDER BY tareas.fecha'
+);
 
 $tareas = $consulta->fetchAll();
 
