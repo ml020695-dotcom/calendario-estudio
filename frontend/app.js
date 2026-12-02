@@ -13,9 +13,11 @@ async function cargarTareas(){
 
     for (const tarea of tareas){
         const elemento = document.createElement("li");
+        elemento.className = "tarea";
 
         const casilla = document.createElement("input");
         casilla.type = "checkbox";
+        casilla.className = "tarea-casilla";
         casilla.checked = tarea.hecha == 1; 
 
         casilla.addEventListener("change", function (){
@@ -23,10 +25,28 @@ async function cargarTareas(){
         });
 
         const texto = document.createElement("span");
-        const etiqueta = tarea.asignatura ? " [" + tarea.asignatura + "]" : "";
-        texto.textContent = tarea.fecha + " - " + tarea.titulo + etiqueta;
+        texto.className = "tarea-texto";
+        texto.textContent = tarea.titulo;
+
+        const fecha = document.createElement("span");
+        fecha.className = "tarea-fecha";
+        fecha.textContent = tarea.fecha;
+
+        const contenido = document.createElement("div");
+        contenido.className = "tarea-contenido",
+        contenido.appendChild(texto);
+        contenido.appendChild(fecha);
+
+        if (tarea.asignatura) {
+            const etiqueta = document.createElement("span");
+            etiqueta.className = "tarea-asignatura";
+            etiqueta.textContent = tarea.asignatura;
+            etiqueta.style.backgroundColor = tarea.color;
+            contenido.appendChild(etiqueta);
+        }
 
         const boton = document.createElement("button");
+        boton.className = "tarea-borrar";
         boton.textContent = "Borrar";
 
         boton.addEventListener("click", function (){
@@ -37,7 +57,7 @@ async function cargarTareas(){
         });
 
         elemento.appendChild(casilla);
-        elemento.appendChild(texto);
+        elemento.appendChild(contenido);
         elemento.appendChild(boton);
         lista.appendChild(elemento);
 
